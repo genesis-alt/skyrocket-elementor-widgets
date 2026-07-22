@@ -1,0 +1,46 @@
+.skyrocket-client-logo-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	row-gap: 30px;
+	column-gap: 30px;
+	align-items: center;
+}
+
+.skyrocket-client-logo-grid__item {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none;
+}
+
+.skyrocket-client-logo-grid__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-width: 100%;
+	object-fit: contain;
+}
+
+/* Optional grayscale-until-hover effect, toggled via the widget's Style tab. */
+.skyrocket-client-logo-grid--grayscale-yes .skyrocket-client-logo-grid__image {
+	filter: grayscale(100%);
+	opacity: 0.7;
+	transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.skyrocket-client-logo-grid--grayscale-yes .skyrocket-client-logo-grid__item:hover .skyrocket-client-logo-grid__image {
+	filter: grayscale(0%);
+	opacity: 1;
+}
+
+@media (max-width: 1024px) {
+	.skyrocket-client-logo-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+@media (max-width: 767px) {
+	.skyrocket-client-logo-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
