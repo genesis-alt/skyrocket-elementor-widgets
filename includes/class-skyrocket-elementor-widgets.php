@@ -1,7 +1,7 @@
 <?php
 /**
- * Core plugin class: registers the "Skyrocket" Elementor category, the
- * Client Logo Grid widget, and the assets it needs.
+ * Core plugin class: registers the "Skyrocket" Elementor category, this
+ * plugin's widgets, and the assets they need.
  *
  * @package Skyrocket_Elementor_Widgets
  */
@@ -60,17 +60,26 @@ final class Skyrocket_Elementor_Widgets {
 	 */
 	public function register_widgets( $widgets_manager ) {
 		require_once SKYROCKET_EW_PATH . 'widgets/class-client-logo-grid-widget.php';
+		require_once SKYROCKET_EW_PATH . 'widgets/class-industries-grid-widget.php';
 
 		$widgets_manager->register( new \Skyrocket_Client_Logo_Grid_Widget() );
+		$widgets_manager->register( new \Skyrocket_Industries_Grid_Widget() );
 	}
 
 	/**
-	 * Enqueues the frontend stylesheet used by our widgets.
+	 * Enqueues the frontend stylesheets used by our widgets.
 	 */
 	public function enqueue_styles() {
 		wp_enqueue_style(
 			'skyrocket-ew-client-logo-grid',
 			SKYROCKET_EW_URL . 'assets/css/client-logo-grid.css',
+			array(),
+			SKYROCKET_EW_VERSION
+		);
+
+		wp_enqueue_style(
+			'skyrocket-ew-industries-grid',
+			SKYROCKET_EW_URL . 'assets/css/industries-grid.css',
 			array(),
 			SKYROCKET_EW_VERSION
 		);
